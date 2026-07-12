@@ -1,0 +1,699 @@
+/* Design System & CSS Variables - Nordic Minimalist */
+:root {
+  /* Colors - Light (default) */
+  --bg-primary: #f4f4f0;
+  --bg-card: #ffffff;
+  --text-primary: #2d312e;
+  --text-secondary: #6e7571;
+  --border-color: #e3e5e2;
+  
+  /* State Colors */
+  --color-work: #a5a58d;
+  --color-work-light: #e6e6db; 
+  --color-break: #cb997e;
+  --color-break-light: #f5ebe0;
+  --color-accent: #6b705c;
+  --color-accent-light: #dddfd4;
+  --color-danger: #e07a5f;
+  
+  /* Layout Constants */
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 24px;
+  --box-shadow: 0 10px 30px -10px rgba(45, 49, 46, 0.06);
+  --box-shadow-active: 0 15px 40px -8px rgba(45, 49, 46, 0.12);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Theme-specific buttons & playlist values */
+  --btn-add-bg: var(--text-primary);
+  --btn-add-text: var(--bg-card);
+  --btn-add-hover-bg: var(--color-accent);
+  --btn-add-hover-text: var(--bg-primary);
+  --playlist-active-bg: var(--bg-card);
+  --playlist-active-text: var(--color-accent);
+  --playlist-item-hover-bg: var(--bg-card);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-primary: #1a1c1b;
+  --bg-card: #242726;
+  --text-primary: #e4e6e5;
+  --text-secondary: #9a9e9b;
+  --border-color: #3a3d3b;
+  --color-work: #b8b8a0;
+  --color-work-light: #3a3a30;
+  --color-break: #d4a78a;
+  --color-break-light: #3d2e24;
+  --color-accent: #8a917a;
+  --color-accent-light: #33362d;
+  --color-danger: #e8856b;
+  --box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.25);
+  --box-shadow-active: 0 15px 40px -8px rgba(0, 0, 0, 0.4);
+
+  /* Overrides for Dark Theme buttons & playlist values */
+  --btn-add-bg: var(--color-accent);
+  --btn-add-text: var(--bg-primary);
+  --btn-add-hover-bg: var(--color-work);
+  --btn-add-hover-text: var(--bg-primary);
+  --playlist-active-bg: #2d312e;
+  --playlist-active-text: var(--color-work);
+  --playlist-item-hover-bg: #1f2221;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 520px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+/* Theme Toggle Button */
+.btn-theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 6px 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  line-height: 1;
+}
+
+.btn-theme-toggle:hover {
+  background-color: var(--color-accent-light);
+}
+
+.app-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
+/* Cards / Sections */
+.timer-section, 
+.presets-section, 
+.music-section {
+  background-color: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timer-section:hover,
+.presets-section:hover,
+.music-section:hover {
+  box-shadow: var(--box-shadow-active);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  align-self: flex-start;
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-left: 12px;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 14px;
+  background-color: var(--color-work);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* Timer Section Details */
+.timer-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background-color: var(--color-work-light);
+  color: var(--color-accent);
+  transition: var(--transition);
+  margin-bottom: 16px;
+}
+
+.timer-section[data-state="break"] .status-badge {
+  background-color: var(--color-break-light);
+  color: var(--color-break);
+}
+
+.timer-display {
+  font-family: 'Outfit', sans-serif;
+  font-size: 6.5rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  user-select: none;
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background-color: #f0f1ee;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-work);
+  border-radius: 3px;
+  transition: width 0.1s linear, background-color 0.5s ease;
+}
+
+.timer-section[data-state="break"] .progress-bar {
+  background-color: var(--color-break);
+}
+
+/* Time Adjuster */
+.time-adjuster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.btn-adjust {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-adjust:hover:not(.blocked) {
+  background-color: var(--color-accent-light);
+  border-color: var(--color-work);
+}
+
+.btn-adjust:active:not(.blocked) {
+  transform: scale(0.95);
+}
+
+.btn-adjust.blocked, .btn-preset.blocked, .btn-skip.blocked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.adjust-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Controls */
+.timer-controls {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-control {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--color-work);
+  color: #ffffff;
+}
+
+.timer-section[data-state="break"] .btn-primary {
+  background-color: var(--color-break);
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-accent-light);
+}
+
+.btn-control:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Presets Grid */
+.presets-grid {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.btn-preset {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-preset.active {
+  background-color: var(--bg-card);
+  border-color: var(--color-work);
+  box-shadow: 0 0 0 1px var(--color-work);
+}
+
+.preset-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.preset-detail {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.cycles-indicator {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Music Section Details */
+.playlist-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.playlist-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.playlist-form input:focus {
+  outline: none;
+  border-color: var(--color-work);
+  background-color: var(--bg-card);
+}
+
+.btn-add-track {
+  padding: 12px 20px;
+  border-radius: var(--border-radius-md);
+  border: none;
+  background-color: var(--btn-add-bg);
+  color: var(--btn-add-text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-add-track:hover {
+  background-color: var(--btn-add-hover-bg);
+  color: var(--btn-add-hover-text);
+}
+
+/* Contenedor de reproducción activa */
+.current-track-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 24px;
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* YouTube player lives inside this container - visible and in-viewport */
+.thumbnail-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 16/9;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--border-color);
+  background-color: #000;
+}
+
+/* Transparent overlay that blocks all mouse interaction with the YouTube iframe */
+.thumbnail-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  cursor: default;
+}
+
+/* The iframe created by YouTube API fills the container */
+.thumbnail-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  pointer-events: none;
+}
+
+.playback-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Botón Siguiente */
+.btn-skip {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 10px 24px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.btn-skip:hover:not(.blocked) {
+  background-color: var(--color-accent-light);
+  border-color: var(--color-work);
+}
+
+.btn-skip:active:not(.blocked) {
+  transform: scale(0.97);
+}
+
+/* Contenedor del control de volumen */
+.volume-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 240px;
+}
+
+.volume-icon {
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+.volume-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-color);
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-work);
+  transition: var(--transition);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-work);
+  border: none;
+  transition: var(--transition);
+}
+
+.volume-percentage {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  width: 32px;
+  text-align: right;
+}
+
+/* Playlist Container */
+.playlist-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.playlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.playlist-header h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.btn-clear-playlist {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-clear-playlist:hover {
+  text-decoration: underline;
+}
+
+.playlist-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom Scrollbar for Playlist */
+.playlist-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.playlist-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.playlist-list::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+/* Playlist Item */
+.playlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-color);
+  gap: 12px;
+  transition: var(--transition);
+}
+
+.playlist-item:not(.active):hover {
+  background-color: var(--playlist-item-hover-bg);
+}
+
+.playlist-item.active {
+  border-color: var(--color-work);
+  background-color: var(--playlist-active-bg);
+  box-shadow: var(--box-shadow);
+}
+
+.playlist-item.active .playlist-item-title {
+  color: var(--playlist-active-text);
+  font-weight: 500;
+}
+
+.playlist-item-title {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.playlist-item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-item-action {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.btn-item-delete {
+  color: var(--color-danger);
+}
+
+.btn-item-delete:hover {
+  background-color: #fae0db;
+}
+
+/* Footer Styling */
+.app-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 8px 0;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+  
+  .timer-section, 
+  .presets-section, 
+  .music-section {
+    padding: 24px 16px;
+  }
+
+  .timer-display {
+    font-size: 5rem;
+  }
+}

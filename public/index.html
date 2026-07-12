@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nordic Pomodoro & Music</title>
+  <!-- Google Fonts: Inter and Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <button class="btn-theme-toggle" id="btn-theme-toggle" aria-label="Cambiar tema">🌙</button>
+      <h1 class="app-title">Nordic Pomodoro</h1>
+      <p class="app-subtitle">Enfoque y música en armonía</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Sección del Temporizador -->
+      <section class="timer-section" id="timer-container">
+        <!-- Indicador de Estado (Trabajo / Descanso) -->
+        <div class="status-badge" id="status-badge">Enfoque</div>
+
+        <!-- Visualización del Tiempo -->
+        <div class="timer-display" id="timer-display">25:00</div>
+
+        <!-- Barra de Progreso Minimalista -->
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- Ajuste de Minutos Iniciales (Antes de Iniciar) -->
+        <div class="time-adjuster" id="time-adjuster">
+          <button class="btn-adjust" id="btn-adjust-minus" aria-label="Restar 5 minutos">-5m</button>
+          <span class="adjust-label">Ajustar Tiempo</span>
+          <button class="btn-adjust" id="btn-adjust-plus" aria-label="Sumar 5 minutos">+5m</button>
+        </div>
+
+        <!-- Controles de Reproducción del Temporizador -->
+        <div class="timer-controls">
+          <button class="btn-control btn-primary" id="btn-start">Iniciar</button>
+          <button class="btn-control btn-secondary" id="btn-pause" disabled>Pausar</button>
+          <button class="btn-control btn-secondary" id="btn-reset">Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- Panel de Configuración y Ajustes Rápidos -->
+      <section class="presets-section">
+        <h2 class="section-title">Modos de Enfoque</h2>
+        <div class="presets-grid">
+          <button class="btn-preset active" id="preset-standard">
+            <span class="preset-name">Estándar</span>
+            <span class="preset-detail">25m Trabajo / 5m Descanso</span>
+          </button>
+          <button class="btn-preset" id="preset-extended">
+            <span class="preset-name">Deep Work</span>
+            <span class="preset-detail">50m Trabajo / 10m Descanso</span>
+          </button>
+        </div>
+        
+        <!-- Indicador de Ciclos -->
+        <div class="cycles-indicator">
+          <span>Ciclo actual: <strong id="current-cycle">1</strong>/4</span>
+        </div>
+      </section>
+
+      <!-- Sección de Música (Playlist de YouTube) -->
+      <section class="music-section">
+        <h2 class="section-title">Música de YouTube</h2>
+        
+        <!-- Formulario para Agregar URLs -->
+        <div class="playlist-form">
+          <input type="url" id="music-url-input" placeholder="Pega un enlace de YouTube..." aria-label="URL de canción de YouTube">
+          <button class="btn-add-track" id="btn-add-track">Agregar</button>
+        </div>
+
+        <!-- Reproducción Activa: Reproductor YouTube compacto + Controles -->
+        <div class="current-track-info" id="current-track-info">
+          <div class="thumbnail-container" id="thumbnail-container">
+            <div id="youtube-player"></div>
+          </div>
+          
+          <div class="playback-controls">
+            <!-- Botón para pasar al siguiente enlace -->
+            <button class="btn-skip blocked" id="btn-next-track" aria-label="Siguiente canción">Siguiente ➔</button>
+            
+            <!-- Control de Volumen General (Ruido Blanco + Música) -->
+            <div class="volume-slider-container">
+              <span class="volume-icon">🔊</span>
+              <input type="range" id="master-volume" min="0" max="100" value="10" class="volume-slider" aria-label="Volumen general">
+              <span id="volume-percentage" class="volume-percentage">10%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playlist -->
+        <div class="playlist-container">
+          <div class="playlist-header">
+            <h3>Mi Lista de Reproducción</h3>
+            <button class="btn-clear-playlist" id="btn-clear-playlist">Limpiar Todo</button>
+          </div>
+          <ul class="playlist-list" id="playlist-list">
+            <!-- Las pistas se renderizarán dinámicamente aquí -->
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Diseño Nórdico Minimalista &bull; Ruido Blanco por Web Audio API</p>
+    </footer>
+  </div>
+
+  <!-- Lógica de la Aplicación -->
+  <script src="app.js"></script>
+</body>
+</html>
